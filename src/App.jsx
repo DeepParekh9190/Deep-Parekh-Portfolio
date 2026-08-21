@@ -1,0 +1,158 @@
+import React, { useState, useEffect } from 'react';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import StatementBanner from './components/StatementBanner';
+import Services from './components/Services';
+import Projects from './components/Projects';
+import Testimonials from './components/Testimonials';
+import Thoughts from './components/Thoughts';
+import Certifications from './components/Certifications';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
+import ProjectModal from './components/ProjectModal';
+import BlogModal from './components/BlogModal';
+import Toast from './components/Toast';
+import MagneticCursor from './components/MagneticCursor';
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState('home'); // 'home' | 'work' | 'blog'
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [selectedThought, setSelectedThought] = useState(null);
+  const [toastMessage, setToastMessage] = useState('');
+
+  // Synchronize hash / URL pathname for smooth direct links
+  useEffect(() => {
+    const handleHash = () => {
+      const path = window.location.pathname;
+      if (path === '/work') {
+        setActiveTab('work');
+      } else if (path === '/blog') {
+        setActiveTab('blog');
+      } else {
+        setActiveTab('home');
+      }
+    };
+
+    handleHash();
+    window.addEventListener('popstate', handleHash);
+    return () => window.removeEventListener('popstate', handleHash);
+  }, []);
+
+  const handleTabChange = (tabId, targetId) => {
+    setActiveTab(tabId);
+    if (tabId === 'work') {
+      window.history.pushState({}, '', '/work');
+    } else if (tabId === 'blog') {
+      window.history.pushState({}, '', '/blog');
+    } else {
+      window.history.pushState({}, '', '/');
+    }
+
+    const go = (tries = 0) => {
+      if (targetId) {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (tries < 60) {
+          setTimeout(() => go(tries + 1), 50); // wait for the home sections to render
+        }
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+    setTimeout(go, 120);
+  };
+
+  const handleOpenContact = () => {
+    setActiveTab('home');
+    setTimeout(() => {
+      const el = document.getElementById('contact-section');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#ECEAE6] text-[#111111]">
+      {/* Interactive Spring Physics Magnetic Cursor */}
+      <MagneticCursor />
+
+      {/* Top Floating Navbar */}
+      <Navbar
+        activeTab={activeTab}
+        setActiveTab={handleTabChange}
+        onOpenContact={handleOpenContact}
+      />
+
+      {/* Main View Router */}
+      <main>
+        {activeTab === 'home' && (
+          <>
+            <Hero onOpenContact={handleOpenContact} />
+            <StatementBanner />
+            <Services />
+            <Projects
+              isFullView={false}
+              onSelectProject={(project) => setSelectedProject(project)}
+              onViewAllWorks={() => handleTabChange('work')}
+            />
+            <Testimonials />
+            <Thoughts
+              isFullView={false}
+              onSelectThought={(thought) => setSelectedThought(thought)}
+              onViewAllBlog={() => handleTabChange('blog')}
+            />
+            <Certifications />
+            <Contact onSubmitSuccess={(msg) => setToastMessage(msg)} />
+          </>
+        )}
+
+        {activeTab === 'work' && (
+          <div style={{ paddingTop: '100px' }}>
+            <Projects
+              isFullView={true}
+              onSelectProject={(project) => setSelectedProject(project)}
+            />
+            <Contact onSubmitSuccess={(msg) => setToastMessage(msg)} />
+          </div>
+        )}
+
+        {activeTab === 'blog' && (
+          <div style={{ paddingTop: '100px' }}>
+            <Thoughts
+              isFullView={true}
+              onSelectThought={(thought) => setSelectedThought(thought)}
+            />
+            <Contact onSubmitSuccess={(msg) => setToastMessage(msg)} />
+          </div>
+        )}
+      </main>
+
+      {/* Dark Footer */}
+      <Footer onNavigate={(tab, targetId) => handleTabChange(tab, targetId)} />
+
+      {/* Project Detail View Modal */}
+      {selectedProject && (
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+      )}
+
+      {/* Blog Post Detail Reader Modal */}
+      {selectedThought && (
+        <BlogModal
+          thought={selectedThought}
+          onClose={() => setSelectedThought(null)}
+        />
+      )}
+
+      {/* Toast Notification */}
+      {toastMessage && (
+        <Toast
+          message={toastMessage}
+          onClose={() => setToastMessage('')}
+        />
+      )}
+    </div>
+  );
+}
