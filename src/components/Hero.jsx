@@ -1,11 +1,30 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React, { useRef, useState, useEffect } from 'react';
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+
+const greetings = [
+  "Hey!",
+  "Hello!",
+  "नमस्ते!",
+  "કેમ છો!",
+  "नमस्कार!",
+  "Bonjour!",
+  "¡Hola!"
+];
 
 export default function Hero({ onOpenContact }) {
   const { profile } = portfolioData;
   const heroRef = useRef(null);
+
+  const [currentGreetingIndex, setCurrentGreetingIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentGreetingIndex((prevIndex) => (prevIndex + 1) % greetings.length);
+    }, 2500);
+    return () => clearInterval(interval);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -81,7 +100,21 @@ export default function Hero({ onOpenContact }) {
           <div className="hero-3col-grid">
             {/* Left Column: Top-left 'Hey!' & Bottom-left bio */}
             <div className="hero-col-left">
-              <h2 className="hero-hey-text">Hey!</h2>
+              <div style={{ height: 'clamp(3.8rem, 6.8vw, 6.8rem)', overflow: 'hidden', display: 'flex', alignItems: 'center' }}>
+                <AnimatePresence mode="wait">
+                  <motion.h2
+                    key={greetings[currentGreetingIndex]}
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -30 }}
+                    transition={{ duration: 0.35, ease: "easeOut" }}
+                    className="hero-hey-text"
+                    style={{ margin: 0 }}
+                  >
+                    {greetings[currentGreetingIndex]}
+                  </motion.h2>
+                </AnimatePresence>
+              </div>
               <p className="hero-left-bio">
                 {profile.bioTitle}
               </p>
