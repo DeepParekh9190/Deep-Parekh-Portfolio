@@ -100,16 +100,17 @@ export default function Hero({ onOpenContact }) {
           <div className="hero-3col-grid">
             {/* Left Column: Top-left 'Hey!' & Bottom-left bio */}
             <div className="hero-col-left">
-              <div style={{ height: 'clamp(3.8rem, 6.8vw, 6.8rem)', overflow: 'hidden', display: 'flex', alignItems: 'center' }}>
+              <div style={{ height: 'clamp(3.8rem, 6.8vw, 6.8rem)', overflow: 'hidden', display: 'flex', alignItems: 'center', width: '100%', position: 'relative' }}>
                 <AnimatePresence mode="wait">
                   <motion.h2
                     key={greetings[currentGreetingIndex]}
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
+
                     exit={{ opacity: 0, y: -30 }}
                     transition={{ duration: 0.35, ease: "easeOut" }}
                     className="hero-hey-text"
-                    style={{ margin: 0 }}
+                    style={{ margin: 0, whiteSpace: 'nowrap', position: 'absolute', left: 0 }}
                   >
                     {greetings[currentGreetingIndex]}
                   </motion.h2>
