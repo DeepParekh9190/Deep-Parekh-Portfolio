@@ -25,7 +25,10 @@ export default function Contact({ onSubmitSuccess }) {
           {
             from_name: formData.name,
             from_email: formData.email,
+            name: formData.name,
+            email: formData.email,
             message: formData.project,
+            time: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
             to_name: 'Deep Parekh',
           },
           publicKey
