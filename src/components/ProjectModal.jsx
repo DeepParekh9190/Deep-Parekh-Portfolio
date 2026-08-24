@@ -110,6 +110,7 @@ export default function ProjectModal({ project, onClose }) {
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="project-live-btn"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',

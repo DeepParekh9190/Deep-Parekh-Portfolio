@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 
 export default function MagneticCursor() {
-  const [isHovered, setIsHovered] = useState(false);
+  const [cursorType, setCursorType] = useState('default'); // 'default' | 'hover' | 'project'
   const [isVisible, setIsVisible] = useState(false);
 
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
 
-  // Smooth spring physics for cursor follower ring
-  const springConfig = { damping: 28, stiffness: 350, mass: 0.5 };
+  // Smooth spring physics for follower ring & floating badge
+  const springConfig = { damping: 26, stiffness: 320, mass: 0.5 };
   const smoothX = useSpring(mouseX, springConfig);
   const smoothY = useSpring(mouseY, springConfig);
 
@@ -27,12 +28,19 @@ export default function MagneticCursor() {
     };
 
     const handleMouseOver = (e) => {
-      const target = e.target.closest('button, a, .project-card, .thought-card, .social-icon-btn, .footer-pill, input, textarea');
-      if (target) {
-        setIsHovered(true);
-      } else {
-        setIsHovered(false);
+      const projectTarget = e.target.closest('.project-card, .project-swipe-card, .project-live-btn');
+      if (projectTarget) {
+        setCursorType('project');
+        return;
       }
+
+      const buttonTarget = e.target.closest('button, a, .thought-card, .social-icon-btn, .footer-pill, input, textarea');
+      if (buttonTarget) {
+        setCursorType('hover');
+        return;
+      }
+
+      setCursorType('default');
     };
 
     window.addEventListener('mousemove', handleMouseMove);
@@ -46,40 +54,63 @@ export default function MagneticCursor() {
 
   if (!isVisible) return null;
 
+  const isProject = cursorType === 'project';
+  const isHover = cursorType === 'hover';
+
   return (
     <>
-      {/* Outer Spring Follower Ring */}
+      {/* Outer Spring Follower Ring / Floating Project Arrow Badge */}
       <motion.div
         style={{
           x: smoothX,
           y: smoothY,
           translateX: '-50%',
           translateY: '-50%',
+          display: 'grid',
+          placeItems: 'center',
+          pointerEvents: 'none',
         }}
         animate={{
-          scale: isHovered ? 1.8 : 1,
-          backgroundColor: isHovered ? 'rgba(17, 17, 17, 0.08)' : 'transparent',
-          borderColor: isHovered ? 'rgba(17, 17, 17, 0.6)' : 'rgba(17, 17, 17, 0.35)',
+          scale: isProject ? 1.35 : isHover ? 1.8 : 1,
+          width: isProject ? 46 : 36,
+          height: isProject ? 46 : 36,
+          backgroundColor: isProject ? '#111111' : isHover ? 'rgba(17, 17, 17, 0.08)' : 'transparent',
+          borderColor: isProject ? '#111111' : isHover ? 'rgba(17, 17, 17, 0.6)' : 'rgba(17, 17, 17, 0.35)',
+          boxShadow: isProject ? '0 10px 25px rgba(0, 0, 0, 0.28)' : 'none',
         }}
         transition={{ duration: 0.2 }}
         className="magnetic-cursor-ring"
-      />
+      >
+        {isProject && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.4 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.4 }}
+            transition={{ duration: 0.15 }}
+            style={{ display: 'grid', placeItems: 'center' }}
+          >
+            <ArrowUpRight size={20} color="#ffffff" />
+          </motion.div>
+        )}
+      </motion.div>
 
-      {/* Center Precise Dot */}
-      <motion.div
-        style={{
-          x: mouseX,
-          y: mouseY,
-          translateX: '-50%',
-          translateY: '-50%',
-        }}
-        animate={{
-          scale: isHovered ? 0.5 : 1,
-          opacity: isHovered ? 0.6 : 1,
-        }}
-        transition={{ duration: 0.15 }}
-        className="magnetic-cursor-dot"
-      />
+      {/* Center Precise Dot (hidden on project hover) */}
+      {!isProject && (
+        <motion.div
+          style={{
+            x: mouseX,
+            y: mouseY,
+            translateX: '-50%',
+            translateY: '-50%',
+          }}
+          animate={{
+            scale: isHover ? 0.5 : 1,
+            opacity: isHover ? 0.6 : 1,
+          }}
+          transition={{ duration: 0.15 }}
+          className="magnetic-cursor-dot"
+        />
+      )}
     </>
   );
 }

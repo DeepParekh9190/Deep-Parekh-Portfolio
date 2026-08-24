@@ -720,15 +720,15 @@ img {
 }
 
 .hero-badge-top-left {
-  top: 50px;
-  left: 2%;
-  width: clamp(70px, 8vw, 110px);
+  top: 5%;
+  left: 4%;
+  width: clamp(48px, 5.5vw, 75px);
 }
 
 .hero-badge-bottom-right {
-  bottom: 80px;
-  right: 2%;
-  width: clamp(70px, 8vw, 110px);
+  bottom: 22%;
+  right: 6%;
+  width: clamp(48px, 5.5vw, 75px);
 }
 
 .draggable-badge-img {
@@ -1090,6 +1090,11 @@ img {
   display: flex;
   flex-direction: column;
   cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
 }
 
 .project-image-box {
@@ -1098,7 +1103,6 @@ img {
   border-radius: 24px;
   overflow: hidden;
   background: #161616;
-  margin-bottom: 20px;
   position: relative;
 }
 
@@ -1113,16 +1117,91 @@ img {
   transform: scale(1.04);
 }
 
+.project-card-arrow-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  background: #ffffff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #111111;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  opacity: 0;
+  transform: translateY(8px) scale(0.9);
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s ease, color 0.2s ease;
+  z-index: 10;
+}
+
+.project-card:hover .project-card-arrow-badge {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.project-card-info {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.project-card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .project-card-title {
   font-family: var(--font-display);
   font-size: 22px;
-  font-weight: 600;
-  margin-bottom: 4px;
+  font-weight: 800;
+  color: #111111;
+  letter-spacing: -0.02em;
+  margin: 0;
+  transition: color 0.25s ease;
+}
+
+.project-card-year-badge {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: #555555;
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 3px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
 }
 
 .project-card-category {
   font-size: 14px;
+  font-weight: 500;
   color: var(--text-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.project-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.project-tag-pill {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  color: #444444;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  padding: 4px 10px;
+  border-radius: 6px;
+  letter-spacing: 0.01em;
 }
 
 /* ============ Testimonials ============ */

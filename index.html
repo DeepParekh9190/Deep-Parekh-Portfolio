@@ -8,19 +8,27 @@
     <title>Deep Parekh | Front-End Developer & UI Designer</title>
     <meta
       name="description"
-      content="Deep Parekh — Front-End Developer & UI Designer from Rajkot, India. Interning at Eternal CraftLab. Specialized in React, Next.js, GSAP, and building modern, high-performance digital interfaces."
+      content="Deep Parekh — Front-End Developer & UI Designer from Rajkot, India. BCA candidate at Atmiya University (2026). Specialized in React, Vite, Tailwind CSS, Framer Motion, and building modern, high-performance web applications."
+    />
+    <meta
+      name="keywords"
+      content="Deep Parekh, Deep Parekh Portfolio, Front-End Developer, Frontend Developer, React Developer, UI Designer, Web Developer Rajkot, Gujarat Web Developer, India Frontend Engineer, Atmiya University BCA, Eternal CraftLab"
     />
     <meta name="author" content="Deep Parekh" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://deep-parekh.vercel.app/" />
     <meta name="theme-color" content="#111111" />
+
+    <!-- Geo Location Tags -->
+    <meta name="geo.region" content="IN-GJ" />
+    <meta name="geo.placename" content="Rajkot, Gujarat, India" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Deep Parekh | Front-End Developer & UI Designer" />
     <meta
       property="og:description"
-      content="Front-End Developer & UI Designer from Rajkot, India. Building modern, high-performance digital interfaces with React, Next.js, and GSAP."
+      content="Front-End Developer & UI Designer from Rajkot, India. Building modern, high-performance digital interfaces with React, Vite, and Framer Motion."
     />
     <meta property="og:url" content="https://deep-parekh.vercel.app/" />
     <meta property="og:image" content="https://deep-parekh.vercel.app/assets/og.webp" />
@@ -47,21 +55,62 @@
       rel="stylesheet"
     />
 
-    <!-- Structured Data -->
+    <!-- Structured Data (JSON-LD Graph) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Deep Parekh",
-        "jobTitle": "Front-End Developer & UI Designer",
-        "email": "mailto:official.deepparekh@gmail.com",
-        "url": "https://deep-parekh.vercel.app/",
-        "address": { "@type": "PostalAddress", "addressLocality": "Rajkot", "addressRegion": "Gujarat", "addressCountry": "IN" },
-        "sameAs": [
-          "https://github.com/DeepParekh9190",
-          "https://www.linkedin.com/in/connect-with-deep/"
-        ],
-        "knowsAbout": ["React", "Next.js", "Tailwind CSS", "TypeScript", "JavaScript", "GSAP"]
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://deep-parekh.vercel.app/#person",
+            "name": "Deep Parekh",
+            "jobTitle": "Front-End Developer & UI Designer",
+            "email": "mailto:official.deepparekh@gmail.com",
+            "url": "https://deep-parekh.vercel.app/",
+            "alumniOf": {
+              "@type": "EducationalOrganization",
+              "name": "Atmiya University"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Rajkot",
+              "addressRegion": "Gujarat",
+              "addressCountry": "IN"
+            },
+            "sameAs": [
+              "https://github.com/DeepParekh9190",
+              "https://www.linkedin.com/in/connect-with-deep/"
+            ],
+            "knowsAbout": [
+              "Front-End Development",
+              "React.js",
+              "JavaScript",
+              "Tailwind CSS",
+              "Framer Motion",
+              "UI/UX Design",
+              "Vite"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://deep-parekh.vercel.app/#website",
+            "url": "https://deep-parekh.vercel.app/",
+            "name": "Deep Parekh Portfolio",
+            "description": "Official Portfolio of Deep Parekh — Front-End Developer & UI Designer",
+            "publisher": {
+              "@id": "https://deep-parekh.vercel.app/#person"
+            }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://deep-parekh.vercel.app/#profilepage",
+            "url": "https://deep-parekh.vercel.app/",
+            "name": "Deep Parekh Portfolio",
+            "mainEntity": {
+              "@id": "https://deep-parekh.vercel.app/#person"
+            }
+          }
+        ]
       }
     </script>
   </head>

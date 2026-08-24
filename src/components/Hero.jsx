@@ -268,17 +268,26 @@ export default function Hero({ onOpenContact }) {
             {/* 1. Top Cover Fold: Title, Meta, and Interactive Draggable Badges */}
             <div className="hero-cover-screen">
 
-              {/* Interactive Draggable Element 1 (Top-Left) */}
+              {/* Interactive Draggable Accent 1 (Top-Left Star with continuous 360° rotation + float) */}
               <motion.div
                 drag
-                dragConstraints={{ left: -120, right: 380, top: -80, bottom: 400 }}
-                dragElastic={0.2}
-                whileDrag={{ scale: 1.15, rotate: 6, cursor: 'grabbing' }}
+                dragSnapToOrigin={true}
+                dragElastic={0.35}
+                animate={{
+                  rotate: [0, 360],
+                  y: [0, -12, 0],
+                }}
+                transition={{
+                  rotate: { duration: 20, ease: "linear", repeat: Infinity },
+                  y: { duration: 4, ease: "easeInOut", repeat: Infinity },
+                }}
+                whileDrag={{ scale: 1.18, cursor: 'grabbing' }}
+                whileHover={{ scale: 1.1 }}
                 className="hero-draggable-badge hero-badge-top-left"
               >
                 <img
                   src="/assets/ele1.avif"
-                  alt="Draggable Badge 1"
+                  alt="Star Accent"
                   draggable={false}
                   loading="lazy"
                   decoding="async"
@@ -292,17 +301,28 @@ export default function Hero({ onOpenContact }) {
                 <span className="title-line">DEVELOPER</span>
               </h1>
 
-              {/* Interactive Draggable Element 2 (Bottom-Right) */}
+              {/* Interactive Draggable Accent 2 (Bottom-Right Lightning with continuous flip/sway + float) */}
               <motion.div
                 drag
-                dragConstraints={{ left: -380, right: 120, top: -400, bottom: 80 }}
-                dragElastic={0.2}
-                whileDrag={{ scale: 1.15, rotate: -6, cursor: 'grabbing' }}
+                dragSnapToOrigin={true}
+                dragElastic={0.35}
+                animate={{
+                  rotate: [0, -16, 16, 0],
+                  scale: [1, 1.08, 1],
+                  y: [0, -14, 0],
+                }}
+                transition={{
+                  rotate: { duration: 5, ease: "easeInOut", repeat: Infinity },
+                  scale: { duration: 3.5, ease: "easeInOut", repeat: Infinity },
+                  y: { duration: 4.5, ease: "easeInOut", repeat: Infinity, delay: 0.6 },
+                }}
+                whileDrag={{ scale: 1.18, cursor: 'grabbing' }}
+                whileHover={{ scale: 1.1 }}
                 className="hero-draggable-badge hero-badge-bottom-right"
               >
                 <img
                   src="/assets/ele2.avif"
-                  alt="Draggable Badge 2"
+                  alt="Lightning Accent"
                   draggable={false}
                   loading="lazy"
                   decoding="async"

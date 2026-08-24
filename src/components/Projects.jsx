@@ -3,6 +3,39 @@ import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { portfolioData } from '../data/portfolioData';
 
+function DesktopProjectCard({ project, onSelectProject, index }) {
+  return (
+    <motion.div
+      className="project-card"
+      onClick={() => onSelectProject(project)}
+      initial={{ opacity: 0, y: 32 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.65, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+    >
+      <div className="project-image-box">
+        <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
+      </div>
+
+      <div className="project-card-info">
+        <div className="project-card-title-row">
+          <h3 className="project-card-title">{project.title}</h3>
+          {project.year && <span className="project-card-year-badge">{project.year}</span>}
+        </div>
+        <p className="project-card-category">{project.category}</p>
+        
+        {project.tools && project.tools.length > 0 && (
+          <div className="project-card-tags">
+            {project.tools.map((tool, idx) => (
+              <span key={idx} className="project-tag-pill">{tool}</span>
+            ))}
+          </div>
+        )}
+      </div>
+    </motion.div>
+  );
+}
+
 export default function Projects({ isFullView, onSelectProject, onViewAllWorks }) {
   const projectsList = isFullView
     ? portfolioData.projects
@@ -73,20 +106,15 @@ export default function Projects({ isFullView, onSelectProject, onViewAllWorks }
           <p className="projects-swipe-hint">← Swipe to explore →</p>
         </div>
       ) : (
-        /* ── Desktop: original grid ── */
+        /* ── Desktop: Clean Project Cards Grid ── */
         <div className="projects-grid">
-          {projectsList.map((project) => (
-            <div
+          {projectsList.map((project, index) => (
+            <DesktopProjectCard
               key={project.id}
-              className="project-card"
-              onClick={() => onSelectProject(project)}
-            >
-              <div className="project-image-box">
-                <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
-              </div>
-              <h3 className="project-card-title">{project.title}</h3>
-              <p className="project-card-category">{project.category}</p>
-            </div>
+              project={project}
+              onSelectProject={onSelectProject}
+              index={index}
+            />
           ))}
         </div>
       )}
