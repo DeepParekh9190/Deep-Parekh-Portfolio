@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
+import emailjs from '@emailjs/browser';
 import { portfolioData } from '../data/portfolioData';
 
 export default function Contact({ onSubmitSuccess }) {
   const [formData, setFormData] = useState({ name: '', email: '', project: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.project) {
       alert('Please fill out all fields before submitting.');
@@ -13,13 +14,45 @@ export default function Contact({ onSubmitSuccess }) {
     }
 
     setIsSubmitting(true);
-    setTimeout(() => {
+
+    const { serviceId, templateId, publicKey } = portfolioData.emailjs || {};
+
+    try {
+      if (serviceId && serviceId !== 'YOUR_SERVICE_ID' && publicKey && publicKey !== 'YOUR_PUBLIC_KEY') {
+        await emailjs.send(
+          serviceId,
+          templateId,
+          {
+            from_name: formData.name,
+            from_email: formData.email,
+            message: formData.project,
+            to_name: 'Deep Parekh',
+          },
+          publicKey
+        );
+      } else {
+        // Direct email fallback if EmailJS keys are not populated yet
+        const subject = encodeURIComponent(`New Portfolio Contact from ${formData.name}`);
+        const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nProject Details:\n${formData.project}`);
+        window.open(`mailto:${portfolioData.profile.contactEmail}?subject=${subject}&body=${body}`, '_blank');
+      }
+
       setIsSubmitting(false);
       setFormData({ name: '', email: '', project: '' });
       if (onSubmitSuccess) {
         onSubmitSuccess('Thank you! Your message has been sent successfully.');
       }
-    }, 1000);
+    } catch (err) {
+      console.error('EmailJS submit error:', err);
+      setIsSubmitting(false);
+      // Fallback to mailto on error
+      const subject = encodeURIComponent(`New Portfolio Contact from ${formData.name}`);
+      const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nProject Details:\n${formData.project}`);
+      window.open(`mailto:${portfolioData.profile.contactEmail}?subject=${subject}&body=${body}`, '_blank');
+      if (onSubmitSuccess) {
+        onSubmitSuccess('Your message client was opened to send email directly.');
+      }
+    }
   };
 
   return (

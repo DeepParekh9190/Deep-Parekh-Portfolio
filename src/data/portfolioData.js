@@ -21,6 +21,11 @@ export const portfolioData = {
     },
     missionStatement: "Turning design concepts into clear, simple, and fast websites. I focus on writing clean code that makes the web easy and pleasant to use for everyone."
   },
+  emailjs: {
+    serviceId: "YOUR_SERVICE_ID",
+    templateId: "YOUR_TEMPLATE_ID",
+    publicKey: "YOUR_PUBLIC_KEY"
+  },
   certifications: [
     {
       id: "claude-code-101",
