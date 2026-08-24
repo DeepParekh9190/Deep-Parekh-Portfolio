@@ -14,6 +14,18 @@ export default function BlogModal({ thought, onClose }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose]);
 
+  // Lock body scroll when blog modal is open
+  useEffect(() => {
+    if (thought) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [thought]);
+
   if (!thought) return null;
 
   return (

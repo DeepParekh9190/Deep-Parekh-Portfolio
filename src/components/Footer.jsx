@@ -120,9 +120,15 @@ export default function Footer({ onNavigate }) {
           </div>
         </div>
 
-        {/* Watermark Branding */}
-        <div className="footer-watermark">
-          DEEP
+        {/* Watermark Branding with Glowing Aura & Sequential Neon Letters */}
+        <div className="footer-watermark-wrapper">
+          <div className="footer-glow-aura" aria-hidden="true" />
+          <div className="footer-watermark" aria-label="DEEP">
+            <span className="watermark-letter" style={{ animationDelay: '0s' }}>D</span>
+            <span className="watermark-letter" style={{ animationDelay: '0.25s' }}>E</span>
+            <span className="watermark-letter" style={{ animationDelay: '0.5s' }}>E</span>
+            <span className="watermark-letter" style={{ animationDelay: '0.75s' }}>P</span>
+          </div>
         </div>
       </div>
 

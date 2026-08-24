@@ -8,7 +8,6 @@ const greetings = [
   "Hello!",
   "नमस्ते!",
   "કેમ છો!",
-  "नमस्कार!",
   "Bonjour!",
   "¡Hola!"
 ];
@@ -17,14 +16,48 @@ export default function Hero({ onOpenContact }) {
   const { profile } = portfolioData;
   const heroRef = useRef(null);
 
-  const [currentGreetingIndex, setCurrentGreetingIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== 'undefined' ? window.matchMedia('(max-width: 900px)').matches : false
+  );
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentGreetingIndex((prevIndex) => (prevIndex + 1) % greetings.length);
-    }, 2500);
-    return () => clearInterval(interval);
+    const media = window.matchMedia('(max-width: 900px)');
+    const handleMedia = (e) => setIsMobile(e.matches);
+    media.addEventListener('change', handleMedia);
+    return () => media.removeEventListener('change', handleMedia);
   }, []);
+
+  const [displayText, setDisplayText] = useState("");
+  const [greetingIndex, setGreetingIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentGreeting = greetings[greetingIndex];
+    let timer;
+
+    if (!isDeleting) {
+      if (displayText.length < currentGreeting.length) {
+        timer = setTimeout(() => {
+          setDisplayText(currentGreeting.substring(0, displayText.length + 1));
+        }, 120); // typing speed
+      } else {
+        timer = setTimeout(() => {
+          setIsDeleting(true);
+        }, 1800); // pause hold time
+      }
+    } else {
+      if (displayText.length > 0) {
+        timer = setTimeout(() => {
+          setDisplayText(currentGreeting.substring(0, displayText.length - 1));
+        }, 60); // backspacing speed
+      } else {
+        setIsDeleting(false);
+        setGreetingIndex((prevIndex) => (prevIndex + 1) % greetings.length);
+      }
+    }
+
+    return () => clearTimeout(timer);
+  }, [displayText, isDeleting, greetingIndex]);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -38,135 +71,272 @@ export default function Hero({ onOpenContact }) {
   const avatarGrayscale = useTransform(scrollYProgress, [0, 0.35], [0.9, 0]);
   const avatarBrightness = useTransform(scrollYProgress, [0, 0.35], [0.35, 1.0]);
   const avatarOpacity = useTransform(scrollYProgress, [0, 0.35], [0.15, 1.0]);
+  const avatarFilter = useTransform(
+    [avatarBrightness, avatarGrayscale],
+    ([b, g]) => `brightness(${b}) grayscale(${g})`
+  );
 
   return (
     <section ref={heroRef} className="hero-viewport-section">
       <div className="container">
 
-        {/* 1. Top Cover Fold: Title, Meta, and Interactive Draggable Badges */}
-        <div className="hero-cover-screen">
+        {isMobile ? (
+          /* ===== MOBILE HERO: Two-screen scroll layout ===== */
+          <div id="about-section">
 
-          {/* Interactive Draggable Element 1 (Top-Left) */}
-          <motion.div
-            drag
-            dragConstraints={{ left: -120, right: 380, top: -80, bottom: 400 }}
-            dragElastic={0.2}
-            whileDrag={{ scale: 1.15, rotate: 6, cursor: 'grabbing' }}
-            className="hero-draggable-badge hero-badge-top-left"
-          >
-            <img
-              src="/assets/ele1.avif"
-              alt="Draggable Badge 1"
-              draggable={false}
-              loading="lazy"
-              decoding="async"
-              className="draggable-badge-img"
-            />
-          </motion.div>
+            {/* ── SCREEN 1: Full viewport — ticker / title / ticker ── */}
+            <div className="hero-mobile-screen1">
 
-          {/* Centered FRONTEND DEVELOPER Title (In Front z-index: 10) */}
-          <h1 className="hero-centered-title">
-            <span className="title-line">FRONTEND</span>
-            <span className="title-line">DEVELOPER</span>
-          </h1>
+              {/* Accessible h1 */}
+              <h1 className="m-sr-only">Deep Parekh – Frontend Developer</h1>
 
-          {/* Interactive Draggable Element 2 (Bottom-Right) */}
-          <motion.div
-            drag
-            dragConstraints={{ left: -380, right: 120, top: -400, bottom: 80 }}
-            dragElastic={0.2}
-            whileDrag={{ scale: 1.15, rotate: -6, cursor: 'grabbing' }}
-            className="hero-draggable-badge hero-badge-bottom-right"
-          >
-            <img
-              src="/assets/ele2.avif"
-              alt="Draggable Badge 2"
-              draggable={false}
-              loading="lazy"
-              decoding="async"
-              className="draggable-badge-img"
-            />
-          </motion.div>
-
-          {/* Bottom Meta Bar */}
-          <div className="hero-meta-footer">
-            <span className="hero-copyright">©2026</span>
-            <span className="hero-since-tag">{profile.metaTag}</span>
-          </div>
-        </div>
-
-        {/* 2. Below-The-Fold Bio Section */}
-        <div id="about-section" className="hero-bio-section">
-          <div className="hero-3col-grid">
-            {/* Left Column: Top-left 'Hey!' & Bottom-left bio */}
-            <div className="hero-col-left">
-              <div style={{ height: 'clamp(3.8rem, 6.8vw, 6.8rem)', overflow: 'hidden', display: 'flex', alignItems: 'center', width: '100%', position: 'relative' }}>
-                <AnimatePresence mode="wait">
-                  <motion.h2
-                    key={greetings[currentGreetingIndex]}
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-
-                    exit={{ opacity: 0, y: -30 }}
-                    transition={{ duration: 0.35, ease: "easeOut" }}
-                    className="hero-hey-text"
-                    style={{ margin: 0, whiteSpace: 'nowrap', position: 'absolute', left: 0 }}
-                  >
-                    {greetings[currentGreetingIndex]}
-                  </motion.h2>
-                </AnimatePresence>
+              {/* ── Top ribbon: left → right ── */}
+              <div className="hero-m1-ticker-wrap" aria-hidden="true">
+                <div className="hero-m1-ticker-track">
+                  {['React.js', '·', 'Tailwind CSS', '·', 'Next.js', '·', 'JavaScript', '·', 'Framer Motion', '·', 'Vite', '·',
+                    'React.js', '·', 'Tailwind CSS', '·', 'Next.js', '·', 'JavaScript', '·', 'Framer Motion', '·', 'Vite', '·']
+                    .map((item, i) => (
+                      <span key={i} className={item === '·' || item === '★' ? 'ticker-dot' : 'ticker-item'}>{item}</span>
+                    ))}
+                </div>
               </div>
-              <p className="hero-left-bio">
-                {profile.bioTitle}
-              </p>
+
+              {/* ── Center: title + pill ── */}
+              <div className="hero-m1-content">
+                <motion.div
+                  className="hero-m1-title-wrap"
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <p className="hero-m1-word" aria-hidden="true">FRONTEND</p>
+                  <p className="hero-m1-word" aria-hidden="true">DEVELOPER</p>
+                </motion.div>
+
+                {/* Available badge */}
+                <motion.div
+                  className="hero-m1-avail-pill"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
+                >
+                  <span className="hero-m1-badge-dot" />
+                  <span>Available for work</span>
+                </motion.div>
+              </div>
+
+              {/* ── Bottom ribbon: right → left ── */}
+              <div className="hero-m1-ticker-wrap" aria-hidden="true">
+                <div className="hero-m1-ticker-track hero-m1-ticker-reverse">
+                  {['Frontend Dev', '★', 'UI Designer', '★', 'Open to Work', '★', 'BCA 2026', '★', 'Clean Code', '★', 'Rajkot, India', '★',
+                    'Frontend Dev', '★', 'UI Designer', '★', 'Open to Work', '★', 'BCA 2026', '★', 'Clean Code', '★', 'Rajkot, India', '★']
+                    .map((item, i) => (
+                      <span key={i} className={item === '·' || item === '★' ? 'ticker-dot' : 'ticker-item'}>{item}</span>
+                    ))}
+                </div>
+              </div>
+
             </div>
 
-            {/* Center Column: Avatar Image Card */}
-            <div className="hero-col-center">
-              <div className="avatar-3d-perspective-box">
-                <motion.div
-                  style={{
-                    y: avatarY,
-                    rotateY: avatarRotateY,
-                    scale: avatarScale,
-                    opacity: avatarOpacity,
-                    filter: useTransform(
-                      [avatarBrightness, avatarGrayscale],
-                      ([b, g]) => `brightness(${b}) grayscale(${g})`
-                    ),
-                    transformStyle: 'preserve-3d'
-                  }}
-                  className="hero-3d-flip-avatar-card"
-                >
-                  <img
+            {/* ── SCREEN 2: Bio + Image + Content ── */}
+            <div className="hero-mobile-screen2">
+
+              {/* Greeting + bio title */}
+              <motion.div
+                className="hero-mobile-greeting-block"
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <h2 className="hero-hey-text hero-mobile-hey">
+                  <span>{displayText}</span>
+                  <span className="typewriter-cursor">|</span>
+                </h2>
+                <p className="hero-mobile-bio-subtitle">{profile.bioTitle}</p>
+              </motion.div>
+
+              {/* Avatar image — Zoom Out Reveal */}
+              <motion.div
+                className="hero-mobile-img-outer"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, ease: 'easeOut' }}
+              >
+                <div className="hero-mobile-img-card">
+                  {/* Image zooms out from 1.4 → 1 */}
+                  <motion.img
                     src={profile.avatar}
                     alt={profile.name}
                     className="hero-avatar-photo"
                     fetchpriority="high"
                     decoding="async"
+                    initial={{ scale: 1.4 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 1.4, ease: [0.33, 1, 0.68, 1] }}
                   />
-                </motion.div>
+                  {/* Glint sweep at 0.8s */}
+                  <div className="hero-mobile-img-shimmer" aria-hidden="true" />
+                  {/* Corner label */}
+                  <div className="hero-img-label" aria-hidden="true">
+                    <span className="hero-m1-badge-dot" style={{ width: 6, height: 6 }} />
+                    <span>Deep Parekh</span>
+                  </div>
+                </div>
+              </motion.div>
+
+
+              {/* Bio paragraphs + CTA */}
+              <motion.div
+                className="hero-mobile-bio-block"
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <p className="hero-right-paragraph">{profile.bioParagraph1}</p>
+                <p className="hero-right-paragraph" style={{ marginTop: '14px' }}>{profile.bioParagraph2}</p>
+                <button className="hero-get-started-btn hero-mobile-cta" onClick={onOpenContact}>
+                  <span>Get Started</span>
+                  <span className="btn-arrow-box">
+                    <ArrowUpRight size={16} />
+                  </span>
+                </button>
+              </motion.div>
+
+            </div>
+          </div>
+
+        ) : (
+          /* ===== DESKTOP HERO: Original split layout ===== */
+          <>
+            {/* 1. Top Cover Fold: Title, Meta, and Interactive Draggable Badges */}
+            <div className="hero-cover-screen">
+
+              {/* Interactive Draggable Element 1 (Top-Left) */}
+              <motion.div
+                drag
+                dragConstraints={{ left: -120, right: 380, top: -80, bottom: 400 }}
+                dragElastic={0.2}
+                whileDrag={{ scale: 1.15, rotate: 6, cursor: 'grabbing' }}
+                className="hero-draggable-badge hero-badge-top-left"
+              >
+                <img
+                  src="/assets/ele1.avif"
+                  alt="Draggable Badge 1"
+                  draggable={false}
+                  loading="lazy"
+                  decoding="async"
+                  className="draggable-badge-img"
+                />
+              </motion.div>
+
+              {/* Centered FRONTEND DEVELOPER Title */}
+              <h1 className="hero-centered-title">
+                <span className="title-line">FRONTEND</span>
+                <span className="title-line">DEVELOPER</span>
+              </h1>
+
+              {/* Interactive Draggable Element 2 (Bottom-Right) */}
+              <motion.div
+                drag
+                dragConstraints={{ left: -380, right: 120, top: -400, bottom: 80 }}
+                dragElastic={0.2}
+                whileDrag={{ scale: 1.15, rotate: -6, cursor: 'grabbing' }}
+                className="hero-draggable-badge hero-badge-bottom-right"
+              >
+                <img
+                  src="/assets/ele2.avif"
+                  alt="Draggable Badge 2"
+                  draggable={false}
+                  loading="lazy"
+                  decoding="async"
+                  className="draggable-badge-img"
+                />
+              </motion.div>
+
+              {/* Bottom Meta Bar */}
+              <div className="hero-meta-footer">
+                <span className="hero-copyright">©2026</span>
+                <span className="hero-since-tag">{profile.metaTag}</span>
               </div>
             </div>
 
-            {/* Right Column: Bottom-right work description & CTA */}
-            <div className="hero-col-right">
-              <p className="hero-right-paragraph">
-                {profile.bioParagraph1}
-              </p>
-              <p className="hero-right-paragraph" style={{ marginTop: '16px' }}>
-                {profile.bioParagraph2}
-              </p>
+            {/* 2. Below-The-Fold Bio Section */}
+            <div id="about-section" className="hero-bio-section">
+              <div className="hero-3col-grid">
+                {/* Left Column */}
+                <div className="hero-col-left">
+                  <div className="hero-hey-wrapper">
+                    <h2
+                      className="hero-hey-text"
+                      style={{
+                        margin: 0,
+                        whiteSpace: 'nowrap',
+                        position: 'absolute',
+                        top: 0,
+                        bottom: 0,
+                        left: 0,
+                        display: 'flex',
+                        alignItems: 'center'
+                      }}
+                    >
+                      <span>{displayText}</span>
+                      <span className="typewriter-cursor">|</span>
+                    </h2>
+                  </div>
+                  <p className="hero-left-bio">
+                    {profile.bioTitle}
+                  </p>
+                </div>
 
-              <button className="hero-get-started-btn" onClick={onOpenContact}>
-                <span>Get Started</span>
-                <span className="btn-arrow-box">
-                  <ArrowUpRight size={16} />
-                </span>
-              </button>
+                {/* Center Column: Avatar Image Card */}
+                <div className="hero-col-center">
+                  <div className="avatar-3d-perspective-box">
+                    <motion.div
+                      style={{
+                        y: avatarY,
+                        rotateY: avatarRotateY,
+                        scale: avatarScale,
+                        opacity: avatarOpacity,
+                        filter: avatarFilter,
+                        transformStyle: 'preserve-3d'
+                      }}
+                      className="hero-3d-flip-avatar-card"
+                    >
+                      <img
+                        src={profile.avatar}
+                        alt={profile.name}
+                        className="hero-avatar-photo"
+                        fetchpriority="high"
+                        decoding="async"
+                      />
+                    </motion.div>
+                  </div>
+                </div>
+
+                {/* Right Column */}
+                <div className="hero-col-right">
+                  <p className="hero-right-paragraph">
+                    {profile.bioParagraph1}
+                  </p>
+                  <p className="hero-right-paragraph" style={{ marginTop: '16px' }}>
+                    {profile.bioParagraph2}
+                  </p>
+
+                  <button className="hero-get-started-btn" onClick={onOpenContact}>
+                    <span>Get Started</span>
+                    <span className="btn-arrow-box">
+                      <ArrowUpRight size={16} />
+                    </span>
+                  </button>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
+          </>
+        )}
 
       </div>
     </section>

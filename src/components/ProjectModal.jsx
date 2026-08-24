@@ -14,6 +14,18 @@ export default function ProjectModal({ project, onClose }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose]);
 
+  // Lock body scroll when project modal is open
+  useEffect(() => {
+    if (project) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [project]);
+
   if (!project) return null;
 
   return (
@@ -43,7 +55,7 @@ export default function ProjectModal({ project, onClose }) {
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '36px', marginBottom: '32px' }}>
+        <div className="project-modal-grid">
           <div>
             <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '20px', fontWeight: 600, marginBottom: '12px' }}>Overview</h3>
             <p style={{ fontSize: '15px', lineHeight: 1.6, color: '#333333' }}>

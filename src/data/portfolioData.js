@@ -54,40 +54,45 @@ export const portfolioData = {
       title: "Prompt Engineering",
       issuer: "LetsUpgrade in collaboration with NSDC",
       issuerUrl: "https://letsupgrade.in/",
+      verifyUrl: "https://verify.letsupgrade.in/certificate/LUEPEMAR126407",
       issued: "Mar 2026",
-      credentialId: "N/A"
+      credentialId: "LUEPEMAR126407"
     },
     {
       id: "js-bootcamp",
       title: "JavaScript Bootcamp",
       issuer: "LetsUpgrade in collaboration with NSDC",
       issuerUrl: "https://letsupgrade.in/",
+      verifyUrl: "https://verify.letsupgrade.in/certificate/LUEJSSEPT125840",
       issued: "Sep 2025",
-      credentialId: "N/A"
+      credentialId: "LUEJSSEPT125840"
     },
     {
       id: "gemini-animated-story",
       title: "Build a Gemini-Powered Animated Story Video Generator",
       issuer: "LetsUpgrade in collaboration with NSDC",
       issuerUrl: "https://letsupgrade.in/",
+      verifyUrl: "https://verify.letsupgrade.in/certificate/LUEBWAIMAY1251200",
       issued: "May 2025",
-      credentialId: "N/A"
+      credentialId: "LUEBWAIMAY1251200"
     },
     {
       id: "html-css-bootcamp",
       title: "HTML and CSS Bootcamp",
       issuer: "LetsUpgrade in collaboration with NSDC",
       issuerUrl: "https://letsupgrade.in/",
+      verifyUrl: "https://verify.letsupgrade.in/certificate/LUEHTMLMAR1253286",
       issued: "Mar 2025",
-      credentialId: "N/A"
+      credentialId: "LUEHTMLMAR1253286"
     },
     {
       id: "netflix-clone-bootcamp",
       title: "Netflix Clone using HTML and CSS",
       issuer: "LetsUpgrade in collaboration with NSDC",
       issuerUrl: "https://letsupgrade.in/",
+      verifyUrl: "https://verify.letsupgrade.in/certificate/LUENCMAR1252191",
       issued: "Mar 2025",
-      credentialId: "N/A"
+      credentialId: "LUENCMAR1252191"
     },
     {
       id: "national-financial-literacy-quiz",

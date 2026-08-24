@@ -1,4 +1,5 @@
 import React from 'react';
+import { User } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 export default function Testimonials() {
@@ -12,11 +13,9 @@ export default function Testimonials() {
             <p className="testimonial-quote">"{item.quote}"</p>
 
             <div className="testimonial-author">
-              <img
-                src={item.avatar}
-                alt={item.author}
-                className="testimonial-avatar"
-              />
+              <div className="testimonial-avatar-icon" aria-hidden="true">
+                <User size={20} />
+              </div>
               <div>
                 <h4 className="author-name">{item.author}</h4>
                 <p className="author-role">{item.role}</p>

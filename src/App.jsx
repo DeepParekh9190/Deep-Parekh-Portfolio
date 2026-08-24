@@ -11,14 +11,20 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ProjectModal from './components/ProjectModal';
 import BlogModal from './components/BlogModal';
+import ResumeModal from './components/ResumeModal';
 import Toast from './components/Toast';
 import MagneticCursor from './components/MagneticCursor';
+import ScrollProgress from './components/ScrollProgress';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('home'); // 'home' | 'work' | 'blog'
+  const [activeTab, setActiveTab] = useState('home');
   const [selectedProject, setSelectedProject] = useState(null);
   const [selectedThought, setSelectedThought] = useState(null);
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
+  const [isMobile] = useState(
+    () => typeof window !== 'undefined' ? window.matchMedia('(max-width: 900px)').matches : false
+  );
 
   // Synchronize hash / URL pathname for smooth direct links
   useEffect(() => {
@@ -72,7 +78,9 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#ECEAE6] text-[#111111]">
+    <div className="min-h-screen bg-[#ECEAE6] text-[#111111]" style={{ overflowX: 'hidden' }}>
+      {/* Scroll progress bar — mobile only */}
+      {isMobile && <ScrollProgress />}
       {/* Interactive Spring Physics Magnetic Cursor */}
       <MagneticCursor />
 
@@ -81,6 +89,7 @@ export default function App() {
         activeTab={activeTab}
         setActiveTab={handleTabChange}
         onOpenContact={handleOpenContact}
+        onOpenResume={() => setIsResumeOpen(true)}
       />
 
       {/* Main View Router */}
@@ -145,6 +154,12 @@ export default function App() {
           onClose={() => setSelectedThought(null)}
         />
       )}
+
+      {/* Resume Viewer Modal */}
+      <ResumeModal
+        isOpen={isResumeOpen}
+        onClose={() => setIsResumeOpen(false)}
+      />
 
       {/* Toast Notification */}
       {toastMessage && (

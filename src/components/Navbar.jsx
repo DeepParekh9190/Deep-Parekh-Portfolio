@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowRight, ArrowUpRight, ArrowDownToLine } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
-export default function Navbar({ activeTab, setActiveTab, onOpenContact }) {
+export default function Navbar({ activeTab, setActiveTab, onOpenContact, onOpenResume }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const [scrolled, setScrolled] = useState(false);
@@ -76,15 +76,14 @@ export default function Navbar({ activeTab, setActiveTab, onOpenContact }) {
         </button>
 
         <div className="nav-right-group">
-          <a
-            href={profile.cv}
-            download="DeepParekh_Resume_2026.pdf"
+          <button
+            onClick={onOpenResume}
             className="nav-cv-chip"
-            aria-label="Download CV"
+            aria-label="Open Resume Viewer"
           >
             <ArrowDownToLine size={15} />
             <span>CV</span>
-          </a>
+          </button>
 
           <button
             className="nav-menu-dots-btn"
