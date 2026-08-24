@@ -77,7 +77,7 @@ export default function Hero({ onOpenContact }) {
   );
 
   return (
-    <section ref={heroRef} className="hero-viewport-section">
+    <section ref={heroRef} className="hero-viewport-section" style={{ position: 'relative' }}>
       <div className="container">
 
         {isMobile ? (

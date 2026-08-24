@@ -28,7 +28,7 @@ export default function StatementBanner() {
   });
 
   return (
-    <section ref={targetRef} className="statement-banner">
+    <section ref={targetRef} className="statement-banner" style={{ position: 'relative' }}>
       <div className="container">
         <h2 className="statement-text">
           {words.map((word, i) => {

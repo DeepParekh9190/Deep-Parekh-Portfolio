@@ -15,6 +15,7 @@ import ResumeModal from './components/ResumeModal';
 import Toast from './components/Toast';
 import MagneticCursor from './components/MagneticCursor';
 import ScrollProgress from './components/ScrollProgress';
+import CustomContextMenu from './components/CustomContextMenu';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
@@ -78,11 +79,13 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#ECEAE6] text-[#111111]" style={{ overflowX: 'hidden' }}>
+    <div className="min-h-screen bg-[#ECEAE6] text-[#111111] relative" style={{ overflowX: 'hidden', position: 'relative' }}>
       {/* Scroll progress bar — mobile only */}
       {isMobile && <ScrollProgress />}
       {/* Interactive Spring Physics Magnetic Cursor */}
       <MagneticCursor />
+      {/* Dark Glass Custom Right-Click Context Menu */}
+      <CustomContextMenu onOpenContact={handleOpenContact} />
 
       {/* Top Floating Navbar */}
       <Navbar

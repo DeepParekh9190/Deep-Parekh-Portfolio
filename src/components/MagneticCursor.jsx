@@ -74,9 +74,9 @@ export default function MagneticCursor() {
           scale: isProject ? 1.35 : isHover ? 1.8 : 1,
           width: isProject ? 46 : 36,
           height: isProject ? 46 : 36,
-          backgroundColor: isProject ? '#111111' : isHover ? 'rgba(17, 17, 17, 0.08)' : 'transparent',
-          borderColor: isProject ? '#111111' : isHover ? 'rgba(17, 17, 17, 0.6)' : 'rgba(17, 17, 17, 0.35)',
-          boxShadow: isProject ? '0 10px 25px rgba(0, 0, 0, 0.28)' : 'none',
+          backgroundColor: isProject ? 'rgba(17, 17, 17, 1)' : isHover ? 'rgba(17, 17, 17, 0.08)' : 'rgba(17, 17, 17, 0)',
+          borderColor: isProject ? 'rgba(17, 17, 17, 1)' : isHover ? 'rgba(17, 17, 17, 0.6)' : 'rgba(17, 17, 17, 0.35)',
+          boxShadow: isProject ? '0 10px 25px rgba(0, 0, 0, 0.28)' : '0 0 0 rgba(0,0,0,0)',
         }}
         transition={{ duration: 0.2 }}
         className="magnetic-cursor-ring"
