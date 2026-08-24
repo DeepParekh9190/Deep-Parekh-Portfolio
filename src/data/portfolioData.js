@@ -195,46 +195,8 @@ export const portfolioData = {
         "Contact and scheduling features"
       ]
     },
-    {
-      id: "admin-dashboard",
-      slug: "admin-dashboard",
-      title: "Admin Dashboard",
-      category: "Internal Business Analytics Template",
-      image: "/assets/project_kavi.webp",
-      featured: false,
-      year: "2025",
-      link: "https://react-admin-dashboard-eight-kappa.vercel.app/",
-      overview: "A dashboard template featuring data tables, charts, and common navigation patterns for internal business tools. Built using Redux to keep the data state organized across different views.",
-      role: "Front-End Developer",
-      tools: ["React", "Redux", "Material UI"],
-      client: "Internal Project",
-      deliverables: [
-        "Centralized state using Redux",
-        "Consistent UI components with Material UI",
-        "Interactive tables, charts, and navigation menus",
-        "Responsive styling with a light and dark theme toggle"
-      ]
-    },
-    {
-      id: "om-enterprise",
-      slug: "om-enterprise",
-      title: "OM Enterprise",
-      category: "Lightweight Business Storefront",
-      image: "/assets/project_postwing.webp",
-      featured: false,
-      year: "2025",
-      link: "https://deepparekh9190.github.io/omenterprise/",
-      overview: "A fast, lightweight business website built with plain HTML, CSS, and JavaScript. Designed for a client who needed a simple and reliable web presence without loading heavy external libraries.",
-      role: "Front-End Developer",
-      tools: ["HTML", "CSS", "JavaScript"],
-      client: "OM Enterprise",
-      deliverables: [
-        "Handled the project from start to finish",
-        "Clean, simple HTML and CSS structure",
-        "Optimized page load speed without large libraries",
-        "Deployed and hosted on GitHub Pages"
-      ]
-    }
+
+
   ],
 
   testimonials: [

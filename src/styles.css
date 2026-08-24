@@ -460,6 +460,12 @@ img {
   width: 100%;
 }
 
+.hero-m1-word-clip {
+  overflow: hidden;
+  display: block;
+  line-height: 0.9;
+}
+
 /* Giant title word (FRONTEND / DEVELOPER) */
 .hero-m1-word {
   font-family: var(--font-display);
@@ -473,6 +479,21 @@ img {
   user-select: none;
   margin: 0;
   width: 100%;
+}
+
+.split-char {
+  display: inline-block;
+  will-change: transform, opacity;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: color 0.15s ease, filter 0.15s ease;
+}
+
+.split-char:hover,
+.split-char:active {
+  color: #000000;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.18));
 }
 
 /* Available for work pill */

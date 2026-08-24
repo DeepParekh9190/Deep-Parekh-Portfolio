@@ -101,24 +101,77 @@ export default function Hero({ onOpenContact }) {
                 </div>
               </div>
 
-              {/* ── Center: title + pill ── */}
+               {/* ── Center: title + pill ── */}
               <div className="hero-m1-content">
-                <motion.div
-                  className="hero-m1-title-wrap"
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  <p className="hero-m1-word" aria-hidden="true">FRONTEND</p>
-                  <p className="hero-m1-word" aria-hidden="true">DEVELOPER</p>
-                </motion.div>
+                <div className="hero-m1-title-wrap">
+                  <div className="hero-m1-word-clip">
+                    <p className="hero-m1-word" aria-hidden="true">
+                      {'FRONTEND'.split('').map((char, index) => (
+                        <motion.span
+                          key={index}
+                          className="split-char"
+                          initial={{ y: '115%', opacity: 0 }}
+                          animate={{ y: '0%', opacity: 1 }}
+                          transition={{
+                            duration: 0.75,
+                            delay: 0.1 + index * 0.04,
+                            ease: [0.16, 1, 0.3, 1]
+                          }}
+                          whileHover={{
+                            scale: 1.25,
+                            y: -8,
+                            transition: { type: 'spring', stiffness: 450, damping: 15 }
+                          }}
+                          whileTap={{
+                            scale: 1.35,
+                            y: -12,
+                            rotate: index % 2 === 0 ? 6 : -6,
+                            transition: { type: 'spring', stiffness: 500, damping: 12 }
+                          }}
+                        >
+                          {char}
+                        </motion.span>
+                      ))}
+                    </p>
+                  </div>
+                  <div className="hero-m1-word-clip">
+                    <p className="hero-m1-word" aria-hidden="true">
+                      {'DEVELOPER'.split('').map((char, index) => (
+                        <motion.span
+                          key={index}
+                          className="split-char"
+                          initial={{ y: '115%', opacity: 0 }}
+                          animate={{ y: '0%', opacity: 1 }}
+                          transition={{
+                            duration: 0.75,
+                            delay: 0.38 + index * 0.04,
+                            ease: [0.16, 1, 0.3, 1]
+                          }}
+                          whileHover={{
+                            scale: 1.25,
+                            y: -8,
+                            transition: { type: 'spring', stiffness: 450, damping: 15 }
+                          }}
+                          whileTap={{
+                            scale: 1.35,
+                            y: -12,
+                            rotate: index % 2 === 0 ? -6 : 6,
+                            transition: { type: 'spring', stiffness: 500, damping: 12 }
+                          }}
+                        >
+                          {char}
+                        </motion.span>
+                      ))}
+                    </p>
+                  </div>
+                </div>
 
                 {/* Available badge */}
                 <motion.div
                   className="hero-m1-avail-pill"
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
+                  transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.75 }}
                 >
                   <span className="hero-m1-badge-dot" />
                   <span>Available for work</span>
