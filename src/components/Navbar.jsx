@@ -61,8 +61,12 @@ export default function Navbar({ activeTab, setActiveTab, onOpenContact, onOpenR
   const menuItems = [
     { id: 'home', num: '01', label: 'Home', action: () => handleNavClick('home') },
     { id: 'work', num: '02', label: `Works (${portfolioData.projects?.length || 0})`, action: () => handleNavClick('work') },
-    { id: 'blog', num: '03', label: `Thoughts (${portfolioData.thoughts?.length || 0})`, action: () => handleNavClick('blog') },
-    { id: 'contact', num: '04', label: 'Contact', action: () => { setIsMenuOpen(false); onOpenContact(); } }
+    { id: 'experience', num: '03', label: `Experience (${portfolioData.experiences?.length || 0})`, action: () => {
+      setIsMenuOpen(false);
+      setActiveTab('home', 'experience-section');
+    } },
+    { id: 'blog', num: '04', label: `Thoughts (${portfolioData.thoughts?.length || 0})`, action: () => handleNavClick('blog') },
+    { id: 'contact', num: '05', label: 'Contact', action: () => { setIsMenuOpen(false); onOpenContact(); } }
   ];
 
   return (

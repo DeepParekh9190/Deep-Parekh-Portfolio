@@ -66,9 +66,9 @@ export default function Footer({ onNavigate }) {
             <div className="footer-column-title">/Quick links</div>
             <div className="footer-pill-links">
               <button className="footer-pill" onClick={() => onNavigate('home')}>Home</button>
-              <button className="footer-pill" onClick={() => onNavigate('home', 'about-section')}>About Me</button>
               <button className="footer-pill" onClick={() => onNavigate('home', 'services-section')}>Services</button>
               <button className="footer-pill" onClick={() => onNavigate('work')}>Works</button>
+              <button className="footer-pill" onClick={() => onNavigate('home', 'experience-section')}>Experience</button>
               <button className="footer-pill" onClick={() => onNavigate('blog')}>Blog</button>
               <button className="footer-pill" onClick={() => onNavigate('home', 'contact-section')}>Contact</button>
             </div>

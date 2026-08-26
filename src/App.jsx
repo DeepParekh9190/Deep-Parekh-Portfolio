@@ -7,6 +7,9 @@ import Projects from './components/Projects';
 import Testimonials from './components/Testimonials';
 import Thoughts from './components/Thoughts';
 import Certifications from './components/Certifications';
+import Experience from './components/Experience';
+import MetricsCounter from './components/MetricsCounter';
+import TechBento from './components/TechBento';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ProjectModal from './components/ProjectModal';
@@ -100,13 +103,16 @@ export default function App() {
         {activeTab === 'home' && (
           <>
             <Hero onOpenContact={handleOpenContact} />
+            <MetricsCounter />
             <StatementBanner />
             <Services />
+            <TechBento />
             <Projects
               isFullView={false}
               onSelectProject={(project) => setSelectedProject(project)}
               onViewAllWorks={() => handleTabChange('work')}
             />
+            <Experience />
             <Testimonials />
             <Thoughts
               isFullView={false}
