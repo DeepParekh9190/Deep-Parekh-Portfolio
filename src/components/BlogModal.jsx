@@ -65,8 +65,13 @@ export default function BlogModal({ thought, onClose }) {
           </div>
         )}
 
-        <div style={{ fontSize: '15px', lineHeight: 1.7, color: '#222222', whiteSpace: 'pre-line' }}>
-          {thought.content}
+        <div style={{ fontSize: '15px', lineHeight: 1.7, color: '#222222', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          {thought.content.trim().split(/\n\s*\n/).map((block, index) => {
+            const text = block.trim();
+            return text.startsWith('### ')
+              ? <h3 key={index} style={{ fontFamily: 'var(--font-display)', fontSize: '19px', fontWeight: 700, marginTop: '8px' }}>{text.slice(4)}</h3>
+              : <p key={index}>{text}</p>;
+          })}
         </div>
       </motion.div>
     </div>

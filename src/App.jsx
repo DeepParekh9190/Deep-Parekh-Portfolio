@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import StatementBanner from './components/StatementBanner';
@@ -81,7 +82,18 @@ export default function App() {
     }, 100);
   };
 
+  // Move focus into an opened modal and restore it on close.
+  useEffect(() => {
+    if (!selectedProject && !selectedThought && !isResumeOpen) return;
+    const previous = document.activeElement;
+    const dialog = document.querySelector('.resume-modal-card, [role="dialog"]');
+    const closeButton = dialog?.querySelector('.toolbar-close-btn, .modal-close-btn') || dialog?.querySelector('button');
+    closeButton?.focus();
+    return () => previous?.focus?.();
+  }, [selectedProject, selectedThought, isResumeOpen]);
+
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-[#ECEAE6] text-[#111111] relative" style={{ overflowX: 'hidden', position: 'relative' }}>
       {/* Scroll progress bar — mobile only */}
       {isMobile && <ScrollProgress />}
@@ -178,5 +190,6 @@ export default function App() {
         />
       )}
     </div>
+    </MotionConfig>
   );
 }

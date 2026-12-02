@@ -37,7 +37,7 @@ export default function Contact({ onSubmitSuccess }) {
         // Direct email fallback if EmailJS keys are not populated yet
         const subject = encodeURIComponent(`New Portfolio Contact from ${formData.name}`);
         const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nProject Details:\n${formData.project}`);
-        window.open(`mailto:${portfolioData.profile.contactEmail}?subject=${subject}&body=${body}`, '_blank');
+        window.location.href = `mailto:${portfolioData.profile.contactEmail}?subject=${subject}&body=${body}`;
       }
 
       setIsSubmitting(false);
@@ -53,7 +53,7 @@ export default function Contact({ onSubmitSuccess }) {
       const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nProject Details:\n${formData.project}`);
       window.open(`mailto:${portfolioData.profile.contactEmail}?subject=${subject}&body=${body}`, '_blank');
       if (onSubmitSuccess) {
-        onSubmitSuccess('Your message client was opened to send email directly.');
+        onSubmitSuccess('Your email client was opened to send the message directly.');
       }
     }
   };

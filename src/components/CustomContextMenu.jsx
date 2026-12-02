@@ -153,7 +153,7 @@ export default function CustomContextMenu({ onOpenContact }) {
     setIsOpen(false);
     const link = document.createElement('a');
     link.href = portfolioData.profile.cv;
-    link.download = 'DeepParekh_Resume_2026.pdf';
+    link.download = 'Deep_Parekh_Resume_.pdf';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

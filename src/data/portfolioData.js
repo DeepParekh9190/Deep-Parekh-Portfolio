@@ -1,25 +1,25 @@
 export const portfolioData = {
   profile: {
     name: "Deep Parekh",
-    role: "Frontend Developer (React.js, Tailwind CSS, JavaScript)",
+    role: "Frontend Developer · React.js · Next.js · JavaScript",
     metaTag: "/CREATING SINCE 2023",
-    avatar: "/assets/deep_avatar.jpeg",
+    avatar: "/assets/hero_portrait.webp",
     location: "Rajkot, Gujarat, India",
-    education: "BCA in Computer Applications",
-    educationPeriod: "2023 - 2026",
-    company: "Eternal CraftLab",
-    tagline: "Frontend Developer building responsive web interfaces with React.js, Tailwind CSS, and JavaScript. I build and deploy projects from scratch using AI tools to write clean code faster.",
-    objective: "To work as a Frontend Developer where I can use React.js, Tailwind CSS, and JavaScript to build fast, responsive web apps and help the team reach its goals.",
-    bioTitle: "Frontend Developer building fast, responsive websites at Eternal CraftLab.",
-    bioParagraph1: "I specialize in React.js and Tailwind CSS, focused on turning designs into clean, interactive websites that work well on any device.",
-    bioParagraph2: "I'm currently finishing my BCA at Atmiya University (graduating in 2026). I use modern AI tools in my daily workflow to help me build, test, and ship client projects faster without losing quality.",
+    education: "Bachelor of Computer Applications (BCA)",
+    educationPeriod: "2023 – 2026",
+    company: "Penguin Software Technology (ANS Group)",
+    tagline: "Frontend developer building responsive, production-ready websites and interactive interfaces for real clients with React.js, Next.js, Tailwind CSS and modern JavaScript.",
+    objective: "To obtain a challenging frontend developer position where my skills in React.js, Next.js, Tailwind CSS and modern JavaScript can be used to build responsive, high-performance web applications and drive business objectives.",
+    bioTitle: "Frontend Developer building responsive, production-ready websites and interactive interfaces for real clients.",
+    bioParagraph1: "I work mainly with React.js, Next.js, Tailwind CSS and modern JavaScript, taking projects from component development through API integration and deployment.",
+    bioParagraph2: "I use AI-assisted tools like Claude, ChatGPT and Gemini for prototyping, debugging and code review, while keeping a close eye on quality and usability. I'm currently working at Penguin Software Technology (ANS Group) and finishing my BCA at Atmiya University in 2026.",
     contactEmail: "official.deepparekh@gmail.com",
-    cv: "/DeepParekh_Resume_2026.pdf",
+    cv: "/DeepParekh_Resume_.pdf",
     socialLinks: {
       github: "https://github.com/DeepParekh9190",
       linkedin: "https://www.linkedin.com/in/connect-with-deep/"
     },
-    missionStatement: "Turning design concepts into clear, simple, and fast websites. I focus on writing clean code that makes the web easy and pleasant to use for everyone."
+    missionStatement: "Turning ideas into clean, intuitive digital experiences where thoughtful design meets fast, functional code."
   },
   emailjs: {
     serviceId: "service_t8d3rod",
@@ -138,19 +138,34 @@ export const portfolioData = {
 
   experiences: [
     {
+      id: "penguin-software",
+      role: "Software Engineer",
+      company: "Penguin Software Technology & Penguin Capital (ANS Group)",
+      companyType: "Technology & Financial Capital",
+      period: "Sep 2026 – Present",
+      location: "Rajkot, Gujarat, India",
+      isCurrent: true,
+      description: "Contributing to software products across technology and financial-capital domains, working with cross-functional teams on production software, client handling and technical support.",
+      highlights: [
+        "Work with cross-functional teams on production software across technology and financial-capital domains.",
+        "Support client handling and technical support to keep delivery reliable.",
+        "Focused on reliable, production-ready software delivery."
+      ],
+      skills: ["Software Engineering", "Cross-Functional Collaboration", "Client Handling", "Technical Support", "Production Delivery"]
+    },
+    {
       id: "eternal-craftlab",
       role: "Frontend Developer",
       company: "Eternal CraftLab",
       companyType: "Web Development Agency",
-      period: "Aug 2025 – Present",
+      period: "Aug 2025 – Aug 2026",
       location: "Rajkot, Gujarat, India",
-      isCurrent: true,
-      description: "Building responsive web interfaces and production websites for real clients across multiple industries using React.js, Tailwind CSS, and AI-assisted workflows.",
+      isCurrent: false,
+      description: "Built responsive web interfaces for real clients across creative agencies, structural engineering and e-commerce projects using React.js, HTML5 and Tailwind CSS.",
       highlights: [
-        "Built 5+ responsive web interfaces using React.js, HTML5, and Tailwind CSS with a mobile-first approach, improving cross-device responsiveness by about 30%.",
-        "Integrated REST APIs to power dynamic, real-time content on client sites.",
-        "Worked as part of an agency team, delivering client projects on scoped briefs and deadlines under company supervision.",
-        "Contributed to client projects across creative agencies, structural engineering consultancies, and e-commerce platforms."
+        "Built 5+ responsive web interfaces using React.js, HTML5 and Tailwind CSS with a mobile-first approach.",
+        "Integrated REST APIs for dynamic content and delivered client projects to scoped briefs and deadlines.",
+        "Worked across creative-agency, structural-engineering and e-commerce projects."
       ],
       skills: ["React.js", "Tailwind CSS", "JavaScript", "HTML5/CSS3", "REST APIs", "Mobile-First Design", "AI Tools (Claude, ChatGPT)"]
     },
@@ -182,14 +197,21 @@ export const portfolioData = {
       featured: true,
       year: "2025",
       link: "https://nexus-analytics-smoky.vercel.app/",
-      overview: "A data analytics app built with React.js that displays real-time data using interactive charts. It has a modular component design so new views can be added easily, and it is deployed on Vercel with automated GitHub pipelines.",
+      overview: "An analytics and automation dashboard built with Next.js, React, TypeScript, Prisma and Tailwind CSS. It displays real-time data through interactive charts with reusable visualization components.",
       role: "Front-End Developer",
-      tools: ["React.js", "Tailwind CSS", "Vercel"],
+      tools: ["Next.js", "React", "TypeScript", "Prisma", "Tailwind CSS"],
       client: "Analytics SaaS",
       deliverables: [
         "Interactive charts & dashboard modules",
         "Modular component setup",
         "Clean state management",
+        "Automated deployment via GitHub and Vercel"
+      ],
+      subtitle: "Real-time analytics dashboard",
+      highlights: [
+        "Interactive charts & dashboard modules",
+        "Modular component setup for new views",
+        "Clean state management for real-time data",
         "Automated deployment via GitHub and Vercel"
       ]
     },
@@ -210,6 +232,13 @@ export const portfolioData = {
       deliverables: [
         "Clean product collections and layouts",
         "Smooth page and scroll animations",
+        "High-end fashion storefront UI",
+        "Fully responsive design for mobile and desktop"
+      ],
+      subtitle: "Luxury fashion & beauty e-commerce",
+      highlights: [
+        "Clean product collections and layouts",
+        "Smooth page and scroll animations powered by Framer Motion",
         "High-end fashion storefront UI",
         "Fully responsive design for mobile and desktop"
       ]
@@ -233,6 +262,13 @@ export const portfolioData = {
         "Client-friendly presentation of engineering services",
         "Responsive layout that works on mobile and desktop",
         "Contact and scheduling features"
+      ],
+      subtitle: "Structural‑engineering firm website",
+      highlights: [
+        "Clear and logical site structure",
+        "Client‑friendly presentation of engineering services",
+        "Responsive layout that works on mobile and desktop",
+        "Contact and scheduling features"
       ]
     },
     {
@@ -253,6 +289,12 @@ export const portfolioData = {
         "GSAP-powered scroll and entrance animations",
         "Interactive multi-step brand assessment calculator",
         "High-performance landing page design"
+      ],
+      subtitle: "Creative‑agency website & health calculator",
+      highlights: [
+        "GSAP‑powered scroll and entrance animations",
+        "Interactive multi‑step brand assessment calculator",
+        "High‑performance landing page design"
       ]
     },
     {
@@ -270,6 +312,12 @@ export const portfolioData = {
       tools: ["React", "Redux", "Material UI"],
       client: "Internal Business Tool",
       deliverables: [
+        "Redux centralized state management",
+        "Data tables and chart visualizations",
+        "Consistent Material UI component system"
+      ],
+      subtitle: "Enterprise analytics & management UI",
+      highlights: [
         "Redux centralized state management",
         "Data tables and chart visualizations",
         "Consistent Material UI component system"
@@ -297,29 +345,7 @@ export const portfolioData = {
     }
   ],
 
-  testimonials: [
-    {
-      id: 1,
-      quote: "Deep is an exceptionally skilled front-end developer. His attention to detail, smooth animations, and clean code made our project launch effortless.",
-      author: "Eternal CraftLab Team",
-      role: "Product Studio",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80"
-    },
-    {
-      id: 2,
-      quote: "Deep transformed our complex design mockups into a responsive, high-speed Next.js application. Highly recommended for modern web development!",
-      author: "Atmiya Tech Circle",
-      role: "Tech Lead",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80"
-    },
-    {
-      id: 3,
-      quote: "Working with Deep was fantastic. His expertise in React, Tailwind, and motion design resulted in an incredible user experience for our platform.",
-      author: "Startup Founder",
-      role: "SaaS Founder",
-      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80"
-    }
-  ],
+  testimonials: [],
 
   thoughts: [
     {
